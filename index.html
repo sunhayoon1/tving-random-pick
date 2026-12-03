@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 랜덤 티빙 작품</title>
+  <style>
+    body { max-width: 36rem; margin: 12vh auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { font-size: 1.5rem; }
+    a { color: #8a1238; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>오늘의 랜덤 티빙 작품</h1>
+    <p id="status" role="status">티빙 작품 페이지로 이동 중입니다.</p>
+    <p><a id="destination" hidden>선택된 작품 열기</a></p>
+    <noscript>자동으로 이동하려면 브라우저에서 JavaScript를 켜고 이 링크를 다시 열어주세요.</noscript>
+  </main>
+  <script>
+    const titles = [
+      { name: "대탈출", id: "P001793986" },
+      { name: "대리수능", id: "P001793411" },
+      { name: "보검매직컬", id: "P001793657" },
+      { name: "100일의 거짓말", id: "P001791340" },
+      { name: "그냥 사람 친구", id: "P001794074" },
+      { name: "나의 유죄인간", id: "P001792187" },
+      { name: "유퀴즈 온 더 블럭", id: "P000643144" },
+      { name: "뿅뿅 지구오락실", id: "P001770178" },
+    ];
+
+    const selected = titles[Math.floor(Math.random() * titles.length)];
+    const destination = document.getElementById("destination");
+    destination.href = "https://www.tving.com/contents/" + selected.id;
+    destination.textContent = selected.name + " 페이지 열기";
+    destination.hidden = false;
+    window.location.replace(destination.href);
+  </script>
+</body>
+</html>
